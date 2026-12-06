@@ -51,6 +51,8 @@ operating system is down.
 | Document | Contents |
 |---|---|
 | [Power budget](docs/power-budget.md) | Load totals, feed sizing, A/B redundancy check, cooling |
+| [Cabling guide](docs/cabling-guide.md) | Step-by-step install procedure written for a remote-hands technician: labelling, install order, per-node cabling, verification, stop conditions and completion report |
+| [Patch schedule](docs/patch-schedule.csv) | All 74 cables with both end labels, type and colour |
 
 ## Key finding
 
@@ -99,6 +101,7 @@ outputs regenerated without redrawing or recalculating anything by hand.
 | `scripts/render_rear.py` | `diagrams/rack-A01-rear.svg` | Draws the rear view and routes all 74 cables: power to both PDUs, one DAC to each leaf switch, Cat6 to the management switch. |
 | `scripts/render_topology.py` | `diagrams/topology-A01.svg` | Draws the leaf-spine fabric: spine uplinks, both leaf switches, 12 dual-homed nodes and the separate management plane. |
 | `scripts/power_budget.py` | `docs/power-budget.md` | Totals the rack load from the equipment list, applies the 80% derating, compares single-phase against three-phase feeds, and writes the whole document with those computed figures. |
+| `scripts/cable_schedule.py` | `docs/patch-schedule.csv` | Derives all 74 cables from the rack layout, labels both ends, and asserts that no two cables share a switch port and no two cords share a PDU outlet. |
 
 ### Running them
 
