@@ -40,7 +40,7 @@ feeds" but:
 Loading both feeds to 70% looks fine on a meter and is not redundant at all,
 because losing either one overloads the survivor and trips it.
 
-## Option A - single-phase 230 V 32 A per feed (as originally drawn)
+## Option A - single-phase 230 V 32 A per feed (the original specification)
 
 | Quantity | Value |
 |---|---:|

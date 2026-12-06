@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
 """Rear view of rack A01, showing every power cord and data cable."""
+
+from pathlib import Path
+
+# Write output into the repo's diagrams/ folder, wherever the script is run from.
+OUT = Path(__file__).resolve().parent.parent / "diagrams"
+OUT.mkdir(parents=True, exist_ok=True)
+
 import math
 
 U = 30
@@ -279,23 +286,27 @@ for i, l in enumerate([
         "",
         "Switches are mounted port-side-rear, so",
         "all cabling is in the hot aisle and the",
-        "cold aisle stays clear for drive access."]):
+        "cold aisle stays clear for drive access.",
+        "",
+        "Feeds are 3-phase 400 V 32 A. The PDUs",
+        "split them into single-phase C13 outlets,",
+        "so chassis cabling is unchanged."]):
     text(ax, RACK_Y + 220 + i * 15, l, 10, "#4a525b")
 
-text(ax, RACK_Y + 416, "Cable count", 14, "#15181c", weight="bold")
+text(ax, RACK_Y + 480, "Cable count", 14, "#15181c", weight="bold")
 for i, l in enumerate([
         "10 compute nodes  x 5 cables   = 50",
         "2 GPU servers     x 7 cables   = 14",
         "3 switches        x 2 power    =  6",
         "leaf uplinks      4 x 100G     =  4",
         "                        total  = 74"]):
-    text(ax, RACK_Y + 440 + i * 16, l, 10,
+    text(ax, RACK_Y + 504 + i * 16, l, 10,
          "#15181c" if i == 4 else "#4a525b",
          weight="bold" if i == 4 else "normal")
-text(ax, RACK_Y + 540, "Every cable is labelled at both ends", 10, "#6b737d")
-text(ax, RACK_Y + 554, "in the format RACK-U-PORT.", 10, "#6b737d")
+text(ax, RACK_Y + 604, "Every cable is labelled at both ends", 10, "#6b737d")
+text(ax, RACK_Y + 618, "in the format RACK-U-PORT.", 10, "#6b737d")
 
 out += body
 out.append('</svg>')
-open("rack-A01-rear.svg", "w", encoding="utf-8").write("\n".join(out))
+open(OUT / "rack-A01-rear.svg", "w", encoding="utf-8").write("\n".join(out))
 print(f"wrote rack-A01-rear.svg  {W} x {H}")

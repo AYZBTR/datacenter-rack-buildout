@@ -1,6 +1,13 @@
 #!/usr/bin/env python3
 """Realistic front-view render of rack A01 as SVG."""
 
+from pathlib import Path
+
+# Write output into the repo's diagrams/ folder, wherever the script is run from.
+OUT = Path(__file__).resolve().parent.parent / "diagrams"
+OUT.mkdir(parents=True, exist_ok=True)
+
+
 U = 30                      # pixels per rack unit
 RACK_X, RACK_Y = 120, 100   # top-left of the rack frame
 POST_W = 46                 # width of the left/right mounting posts
@@ -230,27 +237,31 @@ for i, (c, lbl) in enumerate(legend):
     text(ax + 30, yy + 12, lbl, 10, "#3c434c")
 
 text(ax, RACK_Y + 334, "Power", 14, "#15181c", weight="bold")
-for i, (c, lbl) in enumerate([("#2f80ed", "PDU-A &#183; feed A &#183; 230V 32A"),
-                              ("#eb5757", "PDU-B &#183; feed B &#183; 230V 32A")]):
+for i, (c, lbl) in enumerate([("#2f80ed", "PDU-A &#183; feed A"),
+                              ("#eb5757", "PDU-B &#183; feed B")]):
     yy = RACK_Y + 358 + i * 22
     led(ax + 7, yy - 4, c, 5)
     text(ax + 20, yy, lbl, 10, "#3c434c")
 for i, line in enumerate([
+        "Each feed: 3-phase 400 V 32 A",
+        "22.2 kW; 17.7 kW usable at 80%"]):
+    text(ax, RACK_Y + 406 + i * 14, line, 10, "#3c434c")
+for i, line in enumerate([
         "Every chassis has two PSUs, one",
         "on each feed. Either feed alone",
         "carries the whole rack."]):
-    text(ax, RACK_Y + 418 + i * 14, line, 10, "#6b737d")
+    text(ax, RACK_Y + 448 + i * 14, line, 10, "#6b737d")
 for i, line in enumerate([
         "PDUs are 0U and rear-mounted;",
         "drawn here for reference only."]):
-    text(ax, RACK_Y + 480 + i * 14, line, 10, "#99a1aa")
+    text(ax, RACK_Y + 504 + i * 14, line, 10, "#99a1aa")
 
-text(ax, RACK_Y + 536, "Labelling", 14, "#15181c", weight="bold")
+text(ax, RACK_Y + 556, "Labelling", 14, "#15181c", weight="bold")
 for i, line in enumerate(["RACK-U-PORT", "e.g. A01-U37-P1 =", "rack A01, unit 37, port 1"]):
-    text(ax, RACK_Y + 558 + i * 15, line, 10,
+    text(ax, RACK_Y + 578 + i * 15, line, 10,
          "#3c434c" if i == 0 else "#6b737d",
          weight="bold" if i == 0 else "normal")
 
 s.append('</svg>')
-open("rack-A01-front.svg", "w", encoding="utf-8").write("\n".join(s))
+open(OUT / "rack-A01-front.svg", "w", encoding="utf-8").write("\n".join(s))
 print(f"wrote rack-A01-front.svg  {W} x {H}")

@@ -1,6 +1,13 @@
 #!/usr/bin/env python3
 """Compute the power budget for rack A01 and emit docs/power-budget.md."""
 
+from pathlib import Path
+
+# Write output into the repo's docs/ folder, wherever the script is run from.
+OUT = Path(__file__).resolve().parent.parent / "docs"
+OUT.mkdir(parents=True, exist_ok=True)
+
+
 DERATE = 0.80          # plan continuous load to 80% of the breaker rating
 
 # device, qty, typical W each, max W each
@@ -71,7 +78,7 @@ feeds" but:
 Loading both feeds to 70% looks fine on a meter and is not redundant at all,
 because losing either one overloads the survivor and trips it.
 
-## Option A - single-phase {V1} V {A1} A per feed (as originally drawn)
+## Option A - single-phase {V1} V {A1} A per feed (the original specification)
 
 | Quantity | Value |
 |---|---:|
@@ -142,7 +149,7 @@ the facility before installing the GPU servers.
 4. Confirm the facility can cool {mx/1000:.1f} kW in a single rack.
 """
 
-open("power-budget.md", "w", encoding="utf-8").write(md)
+open(OUT / "power-budget.md", "w", encoding="utf-8").write(md)
 print(f"typical {typ:,} W   max {mx:,} W")
 print(f"single-phase usable/feed {use1:,.0f} W  -> {'FITS' if mx <= use1 else 'OVER'}")
 print(f"three-phase  usable/feed {use3:,.0f} W  -> {'FITS' if mx <= use3 else 'OVER'}")
